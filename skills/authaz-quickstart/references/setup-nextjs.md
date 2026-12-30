@@ -8,15 +8,15 @@ If the project is **Pages Router only** (no `app/` directory), stop — `@authaz
 
 ## What the user must provide before you start
 
-Three values from the Authaz Dashboard:
+If `.env.local` has no `AUTHAZ_CLIENT_ID` and `AUTHAZ_CLIENT_SECRET`, do `signup.md` first. It writes both and registers the callback `http://localhost:3000/auth/callback`; then skip Step 2.
 
 | Env var | Where it comes from |
 |---|---|
-| `AUTHAZ_CLIENT_ID` | Dashboard → your application → Auth Flow Configuration |
+| `AUTHAZ_CLIENT_ID` | `authaz credential create --env-file .env.local`, or Dashboard → your application → Auth Flow Configuration |
 | `AUTHAZ_CLIENT_SECRET` | Same place. Shown once at creation — if lost, rotate it |
 | `AUTHAZ_TENANT_ID` | Dashboard → tenant. For single-tenant apps, use the default tenant Authaz created for your org |
 
-Plus: in the Authaz Dashboard, add `http://localhost:3000/auth/callback` to the application's **Allowed callback URLs**. Add the production URL when you deploy.
+For an application that existed already: in the Authaz Dashboard, add `http://localhost:3000/auth/callback` to the application's **Allowed callback URLs**. Add the production URL when you deploy.
 
 **Confirmed in practice:** a freshly-created single-tenant app can have **zero** tenants under Dashboard → app → Tenants (no default tenant auto-provisioned). When that's the case, don't set `AUTHAZ_TENANT_ID` at all — omit both the env var *and* the `tenantId` property in the `createAuthazHandler` config below (not `tenantId: process.env.AUTHAZ_TENANT_ID!`, just leave the key out). Passing the key with an undefined value works too since it's optional, but omitting it is clearer about intent.
 
@@ -37,7 +37,9 @@ pnpm add @authaz/next@latest @authaz/react@latest
 
 After installing, confirm the resolved version and that the exports below still exist (`createAuthazHandler`, `AuthazProvider`, `useAuthaz`, `useRequireAuth`/`useRequireUser`). The SDK is the source of truth — if anything differs, follow the SDK and report the drift.
 
-## Step 2 — Write `.env.local`
+## Step 2 — Write `.env.local`, unless `signup.md` did
+
+Never print this file: its values are secrets.
 
 ```
 AUTHAZ_CLIENT_ID=your_client_id

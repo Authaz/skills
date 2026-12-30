@@ -13,7 +13,7 @@ Three values from the Authaz Dashboard:
 
 | Env var | Where it comes from |
 |---|---|
-| `AUTHAZ_CLIENT_ID` | Dashboard → your application → Auth Flow Configuration |
+| `AUTHAZ_CLIENT_ID` | `authaz credential create --env-file .env` (see `signup.md`), or Dashboard → your application → Auth Flow Configuration |
 | `AUTHAZ_CLIENT_SECRET` | Same place. Shown once at creation — if lost, rotate it |
 | `AUTHAZ_TENANT_ID` | Dashboard → tenant. Single-tenant apps use the default tenant Authaz created for the org |
 

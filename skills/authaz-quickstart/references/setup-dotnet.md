@@ -21,7 +21,7 @@ If both are wanted: sign-in first, Management API second. Each section is indepe
 
 | Setting | Where it comes from |
 |---|---|
-| `ClientId` | Dashboard → your application → Auth Flow Configuration |
+| `ClientId` | `authaz credential create` (see `signup.md`), or Dashboard → your application → Auth Flow Configuration |
 | `ClientSecret` | Same place. Shown once at creation |
 | `Authority` | `https://auth.authaz.io` (default). Override only for a custom identity domain |
 

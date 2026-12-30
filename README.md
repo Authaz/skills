@@ -35,7 +35,7 @@ Two skills, so your agent's skill list stays readable:
 
 | Reference | Covers |
 |---|---|
-| `signup.md` | Brand-new to Authaz: sign up, collect credentials |
+| `signup.md` | From no account to credentials: the agent runs the CLI; the person decides, gives the codes and pays |
 | `setup-nextjs.md` | Next.js App Router |
 | `setup-hono.md` | Hono backend |
 | `setup-react.md` | React SPA |

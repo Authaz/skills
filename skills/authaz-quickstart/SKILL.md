@@ -7,13 +7,17 @@ description: Use for anything involving adding or using Authaz in an application
 
 The one skill for integrating Authaz. Every recipe lives in `references/`; open the file the task needs and follow it. Read only that one — these are full recipes, not summaries.
 
-> **Scope**: informational. Commands that mutate the customer's Authaz tenant — Dashboard actions, `POST/PATCH /api/v1/...`, `authaz apply` — get surfaced for the developer to run, not executed for them. Editing the developer's own source (SDK wiring, middleware, handlers, env placeholders) is in scope.
+> **Who runs what.** Decide by whether the application existed before this conversation:
+> - **New account or new application**: you run the `authaz` commands, and wait for the person's yes at the three points in `references/signup.md`.
+> - **An application that existed already**: show the developer the change (`authaz apply`, Dashboard action, `POST/PATCH /api/v1/...`) and let them run it. People may be signing in to it now.
+>
+> The developer's own source code (SDK wiring, middleware, handlers, env files) is yours to edit in both cases.
 
 ## Route the request
 
 | The user wants to… | Read |
 |---|---|
-| Create an Authaz account, get `clientId` / `clientSecret` / `tenantId` | `references/signup.md` |
+| Create an Authaz account, buy a plan, create an application, get its credentials | `references/signup.md` |
 | Add login, framework not named yet | Detect it (below), then the matching setup file |
 | Add Authaz to Next.js (App Router) | `references/setup-nextjs.md` |
 | Add Authaz to a Hono backend | `references/setup-hono.md` |
@@ -28,7 +32,7 @@ The one skill for integrating Authaz. Every recipe lives in `references/`; open 
 | Debug redirect_uri, PKCE, JWKS, or token errors | `references/troubleshoot-oauth.md` |
 | Configure an application from the command line | the separate `authaz-cli` skill |
 
-No Authaz account yet? Start at `references/signup.md` whatever they asked for — every other recipe needs the credentials it produces.
+**No Authaz client id in the project yet? Start at `references/signup.md`** whatever they asked for: every other recipe needs the credentials it produces. It works for new and existing customers.
 
 ## Detecting the framework
 
@@ -45,7 +49,7 @@ Check the project root in this order; stop at first match.
 - Multiple matches (e.g. monorepo with Next.js *and* Hono) → ask which to set up first; don't do them all in one pass.
 - No match → ask the user their stack. Supported: Next.js, Hono, React SPA, ASP.NET Core. Anything else → custom integration via `@authaz/sdk` (JS) or `Authaz.Sdk` (.NET) + standard OIDC middleware.
 - SDK integration code doesn't branch on single- vs multi-tenant — every stack passes the same optional `tenantId` in config.
-- The app's tenancy type is a Dashboard-level choice made at application creation and cannot be changed later (see `references/signup.md` Step 6).
+- The app's tenancy type is chosen when the application is created and cannot be changed later (see `references/signup.md`).
 
 ## After setup — suggest next steps
 

@@ -1,26 +1,29 @@
 ---
 name: authaz-cli
-description: Use when configuring an Authaz application with the `authaz` CLI — login, manage organizations / API keys / credentials, or apply declarative YAML config for auth providers / branding / MFA / tenancy / password policy. Replaces dashboard clicking for repeatable setup. Triggers on "authaz cli", "authaz login", "authaz apply", "declarative authaz".
+description: Use when configuring an Authaz application with the `authaz` CLI — login, manage organizations / API keys / credentials, or apply declarative YAML config for auth providers / branding / MFA / tenancy / password policy. Replaces dashboard clicking for repeatable setup. Triggers on "authaz cli", "authaz login", "authaz status", "authaz apply", "authaz billing", "declarative authaz".
 ---
 
 # Use the `authaz` CLI
 
-> **Last verified:** `Authaz.Cli` v0.4.2 (2026-07-02), installed from nuget.org. Pre-1.0 — commands/flags can change. If `--help` shows something different than below, trust the CLI output and report the drift.
+> **Last verified:** CLI 0.7.0 (2026-12-30) for install, sign-up, billing, `status`, `--json` and credentials; v0.4.2 for the YAML field table. Pre-1.0 — commands/flags can change. If `--help` shows something different than below, trust the CLI output and report the drift.
 
-`authaz` is a .NET global tool for configuring Authaz applications from the command line, and via declarative YAML for repeatable/version-controlled setups. Grounded in the standalone repo `authaz-cli/` (GitHub: `Authaz/cli`), extracted from the old `authaz` monorepo. Project: `authaz-cli/Authaz.Cli/`.
+`authaz` signs a customer up, buys a plan and configures Authaz applications, with declarative YAML for repeatable, version-controlled setups.
 
-`authaz login` opens a dashboard-driven login flow and stores credentials under a profile (default `default`). Top-level commands: `login`, `logout`, `whoami`, `validate`, `apply`, `export`, `org`, `apikey`, `credential`.
+`authaz login` opens a dashboard-driven login flow and stores credentials under a profile (default `default`). Top-level commands: `status`, `signup`, `login`, `logout`, `whoami`, `billing`, `validate`, `apply`, `export`, `org`, `apikey`, `credential`.
+
+**No account, plan, application or credentials yet?** Use the `authaz-quickstart` skill's `references/signup.md`. Lost in the middle of it? `authaz status` names the next command.
+
+**In scripts and agents**, add `--json` (a command without it refuses it): one object on standard output, no questions, errors as `{"error","message","next"}`. Exit codes: 0 done, 1 failed, 2 missing or invalid option, 3 a person has to act, 4 too many requests.
 
 ## Install
 
-Ships as a .NET global tool (`PackAsTool=true`, `ToolCommandName=authaz`). **Requires .NET 10 SDK.** Published on nuget.org (current: 0.4.2).
-
 ```bash
-dotnet tool install --global Authaz.Cli
-authaz --help
+npx -y @authaz/cli@latest --help          # Node 18+, nothing to install
+npm install --global @authaz/cli          # or as the command `authaz`
+dotnet tool install --global Authaz.Cli   # .NET 10 SDK; also for Alpine
 ```
 
-Upgrade: `dotnet tool update --global Authaz.Cli`
+Upgrade: `npm install --global @authaz/cli@latest` or `dotnet tool update --global Authaz.Cli`.
 
 ## Authenticate
 
@@ -71,7 +74,7 @@ Exported YAML carries `metadata.etag`, used by the next `apply` for optimistic c
 
 ### Application YAML reference
 
-Field tree, derived from real `export`/`apply` round-trips (single- and multi-tenant). "Required" = the resolved schema — every application has a value for these fields. On `apply` to a **new** app, omitted fields get sane server-side defaults, so a short starter YAML (see the `authaz-quickstart` skill's `references/signup.md` Step 3) works fine — **except** `spec.authentication.settings.enabled`, which has no default (see gotcha below): always set it explicitly.
+Field tree, derived from real `export`/`apply` round-trips (single- and multi-tenant). "Required" = the resolved schema — every application has a value for these fields. On `apply` to a **new** app, omitted fields get sane server-side defaults, so a short starter YAML (see the `authaz-quickstart` skill's `references/signup.md`) works fine — **except** `spec.authentication.settings.enabled`, which has no default (see gotcha below): always set it explicitly.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
@@ -208,7 +211,7 @@ authaz apikey revoke <key-id>
 ### Credentials
 
 ```bash
-authaz credential create
+authaz credential create --application-id <id> --name backend --env-file .env   # saves the secret, never shows it
 authaz credential list
 authaz credential rotate <credential-id>
 authaz credential revoke <credential-id>
