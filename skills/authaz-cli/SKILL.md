@@ -98,6 +98,7 @@ Field tree, derived from real `export`/`apply` round-trips (single- and multi-te
 | `spec.authentication.session.{timeoutMinutes,idleTimeoutMinutes,absoluteTimeoutMinutes,persistentSessionDays,maxConcurrentSessions}` | int | required | |
 | `spec.authentication.session.{allowConcurrentSessions,requireReauthForSensitive}` | bool | required | |
 | `spec.authentication.settings.redirectUris` | string[] | required | |
+| `spec.authentication.settings.postLogoutRedirectUris` | string[] | optional | Where the browser may return after sign-out, exact match. Without it, sign-out ends on a page of Authaz. |
 | `spec.authentication.settings.allowedScopes` | string[] | required | |
 | `spec.authentication.settings.{accessTokenLifetime,refreshTokenLifetime,authorizationCodeLifetime,rememberMeTimeoutMinutes}` | int (seconds/minutes) | required | |
 | `spec.authentication.settings.enabled` | bool | **required — no default-true** | **Live-verified gotcha:** omitting this field applies the app with authentication `enabled: false`. Always set it explicitly to `true` in any minimal/starter YAML. |

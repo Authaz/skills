@@ -79,6 +79,8 @@ spec:
       enabled: true           # without this line nobody can sign in
       redirectUris:
         - http://localhost:3000/auth/callback
+      postLogoutRedirectUris:  # without it, signing out ends on a page of Authaz
+        - http://localhost:3000/
 ```
 
 Run `authaz validate --file app.yaml` first. The callback address must match exactly, with scheme, port and path:
@@ -90,7 +92,9 @@ Run `authaz validate --file app.yaml` first. The callback address must match exa
 | React (Vite) | `http://localhost:5173/auth/callback` | `.env` of the backend; a browser app has no secret |
 | ASP.NET Core | `https://localhost:5001/signin-oidc` | `.env`, then see below |
 
-Add the production address to `redirectUris` before the first deploy, and apply the file again with `--application-id <id>`.
+`postLogoutRedirectUris` must match exactly too. It is the app's address plus `afterLogoutUrl`: `http://localhost:3000/`, or `http://localhost:5173/` with Vite. For ASP.NET Core it is `https://localhost:5001/signout-callback-oidc`.
+
+Add the production addresses to `redirectUris` and `postLogoutRedirectUris` before the first deploy, and apply the file again with `--application-id <id>`.
 
 `--env-file` writes `AUTHAZ_CLIENT_ID` and `AUTHAZ_CLIENT_SECRET`, keeps the other lines, and refuses a file that git does not ignore: add it to `.gitignore` and run it again. The secret cannot be shown a second time.
 
